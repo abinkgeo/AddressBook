@@ -25,12 +25,14 @@ public class Main {
                     break;
                 case  2:
                     System.out.println("Enter the name to be edited");
+                    scanner.nextLine();
                     String name=scanner.nextLine();
                     book.editContact(name);
                     break;
 
                 case 3:
                     System.out.println("Enter the name to be deleted");
+                    scanner.nextLine();
                     String name1=scanner.nextLine();
                     book.deleteContact(name1);
                     break;

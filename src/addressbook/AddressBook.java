@@ -50,42 +50,44 @@ public class AddressBook {
             if(c.getFirstName().equalsIgnoreCase(name)){
                 System.out.println("Enter new First Name");
                 String firstName=scanner.nextLine();
-                c.setFirstName(firstName);
+
 
                 System.out.println("Enter new last Name");
                 String lastName=scanner.nextLine();
-                c.setLastName(lastName);
+
 
                 System.out.println("Enter new address");
                 String address=scanner.nextLine();
-                c.setAddress(address);
+
 
                 System.out.println("Enter new city");
                 String city=scanner.nextLine();
-                c.setCity(city);
+
 
                 System.out.println("Enter new state");
                 String state=scanner.nextLine();
-                c.setState(state);
+
 
                 System.out.println("Enter new zip code");
                 int  zip=scanner.nextInt();
-                c.setZip(zip);
 
                 System.out.println("Enter new Phone number");
                 int  phoneNumber=scanner.nextInt();
-                c.setPhoneNumber(phoneNumber);
+
 
                 scanner.nextLine();
                 System.out.println("Enter new email");
                 String email=scanner.nextLine();
-                c.setEmail(email);
 
+
+                Contact c1= new Contact(firstName,lastName,address,city,state,zip,phoneNumber,email);
+
+                contacts.add(c1);
                 System.out.println("Contact Updated");
                 return;
             }
-            System.out.println("Contact not found");
         }
+        System.out.println("Contact not found");
     }
 
     public   void deleteContact(String name){
@@ -97,8 +99,8 @@ public class AddressBook {
                 System.out.println("Contact removed Successfully");
                 return;
             }
-            System.out.println("Contact not found.");
         }
+            System.out.println("Contact not found.");
 
     }
     public   void  addMultipleContacts(){
