@@ -1,15 +1,47 @@
+import addressbook.AddressBook;
+import addressbook.AddressBookSystem;
+
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        AddressBook book=new AddressBook();
+        AddressBookSystem bookSystem=new AddressBookSystem();
+        Scanner scanner=new Scanner(System.in);
+        while(true){
+            System.out.println("1.Add a Contact");
+            System.out.println("2.Edit a Contact");
+            System.out.println("3.Delete a Contact");
+            System.out.println("4.Add multiple  Contacts");
+            System.out.println("5.Add Address Book");
+            System.out.println("Enter choice");
+            int choice =scanner.nextInt();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+            switch (choice){
+                case 1:
+                    book.addContact();
+                    break;
+                case  2:
+                    System.out.println("Enter the name to be edited");
+                    String name=scanner.nextLine();
+                    book.editContact(name);
+                    break;
+
+                case 3:
+                    System.out.println("Enter the name to be deleted");
+                    String name1=scanner.nextLine();
+                    book.deleteContact(name1);
+                    break;
+
+                case 4:
+                    book.addMultipleContacts();
+                    break;
+
+                case 5:
+                    bookSystem.addAddressBook();
+            }
         }
     }
 }

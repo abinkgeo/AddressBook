@@ -10,7 +10,7 @@ public class AddressBook {
     List<Contact> contacts=new ArrayList<Contact>();
     Scanner scanner=new Scanner(System.in);
 
-    void addContact(){
+  public   void addContact(){
 
     System.out.println("Enter First Name");
     String firstName=scanner.nextLine();
@@ -45,7 +45,7 @@ public class AddressBook {
     }
 
 
-    void editContact(String name){
+    public  void editContact(String name){
         for(Contact c:contacts){
             if(c.getFirstName().equalsIgnoreCase(name)){
                 System.out.println("Enter new First Name");
@@ -88,7 +88,7 @@ public class AddressBook {
         }
     }
 
-    void deleteContact(String name){
+    public   void deleteContact(String name){
 
         for(Contact c : contacts){
             if(c.getFirstName().equals(name)){
@@ -101,7 +101,7 @@ public class AddressBook {
         }
 
     }
-    void  addMultipleContacts(){
+    public   void  addMultipleContacts(){
         System.out.println("How many contacts to add ?");
         int count=scanner.nextInt();
         scanner.nextLine();
