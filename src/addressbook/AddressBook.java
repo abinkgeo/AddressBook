@@ -41,6 +41,7 @@ public class AddressBook {
     Contact c= new Contact(firstName,lastName,address,city,state,zip,phoneNumber,email);
 
     contacts.add(c);
+    System.out.println("Contact added Successfully");
     }
 
 
@@ -100,6 +101,18 @@ public class AddressBook {
         }
 
     }
+    void  addMultipleContacts(){
+        System.out.println("How many contacts to add ?");
+        int count=scanner.nextInt();
+        scanner.nextLine();
+
+        for(int i=1;i<=count;i++){
+            System.out.println("Enter details for contact "+i);
+            addContact();
+        }
+    }
+
+
 
 }
 
