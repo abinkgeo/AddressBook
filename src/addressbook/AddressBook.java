@@ -33,6 +33,7 @@ public class AddressBook {
     System.out.println("Enter Phone number");
     int  phoneNumber=scanner.nextInt();
 
+    scanner.nextLine();
     System.out.println("Enter email");
     String email=scanner.nextLine();
 
@@ -74,13 +75,30 @@ public class AddressBook {
                 int  phoneNumber=scanner.nextInt();
                 c.setPhoneNumber(phoneNumber);
 
+                scanner.nextLine();
                 System.out.println("Enter new email");
                 String email=scanner.nextLine();
                 c.setEmail(email);
 
                 System.out.println("Contact Updated");
+                return;
             }
+            System.out.println("Contact not found");
         }
+    }
+
+    void deleteContact(String name){
+
+        for(Contact c : contacts){
+            if(c.getFirstName().equals(name)){
+                contacts.remove(c);
+
+                System.out.println("Contact removed Successfully");
+                return;
+            }
+            System.out.println("Contact not found.");
+        }
+
     }
 
 }
